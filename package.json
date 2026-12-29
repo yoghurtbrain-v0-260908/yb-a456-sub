@@ -1,0 +1,8 @@
+{
+ "name": "yb-a456-sub",
+ "private": true,
+ "version": "1.0.0",
+ "scripts": {
+  "dev": "node server.js"
+ }
+}
