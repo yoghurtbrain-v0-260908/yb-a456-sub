@@ -1,0 +1,6 @@
+[submodule "a-pub"]
+	path = a-pub
+	url = https://github.com/yoghurtbrain-v0-260908/yb-a69-pub.git
+[submodule "z-priv"]
+	path = z-priv
+	url = https://github.com/yoghurtbrain-v0-260908/yb-a456-priv.git
