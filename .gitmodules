@@ -1,0 +1,6 @@
+[submodule "a-pub"]
+	path = a-pub
+	url = ../yb-a69-pub.git
+[submodule "z-priv"]
+	path = z-priv
+	url = ../yb-a456-priv.git
