@@ -1,0 +1,22 @@
+name: yb-a456
+on: {push: {branches: [main], paths: ['.github/workflows/yb-a456.yml']}}
+permissions: {contents: write}
+jobs:
+  submodules:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git config user.name yb-a456; git config user.email yb-a456@example.com
+          put() {
+            printf '[submodule "a-pub"]\n\tpath = a-pub\n\turl = %s\n[submodule "z-priv"]\n\tpath = z-priv\n\turl = %s\n' "$1" "$2" > .gitmodules
+            git add .gitmodules
+            git update-index --add --cacheinfo 160000,a57874ff197266e86700ca09701d7784904e7a47,a-pub
+            git update-index --add --cacheinfo 160000,b65b93fc2f8a90854b12daf66275cc14f5176052,z-priv
+          }
+          git checkout -q -b rel
+          put ../yb-a69-pub.git ../yb-a456-priv.git; git commit -qm 'submodules, relative addresses'
+          git checkout -q main
+          put https://github.com/yoghurtbrain-v0-260908/yb-a69-pub.git https://github.com/yoghurtbrain-v0-260908/yb-a456-priv.git; git commit -qm 'submodules, full addresses'
+          git push -q origin main rel
